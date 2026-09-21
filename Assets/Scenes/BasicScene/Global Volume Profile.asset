@@ -18,7 +18,7 @@ MonoBehaviour:
     m_Value: 0
   contrast:
     m_OverrideState: 1
-    m_Value: 6
+    m_Value: 8.4
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
@@ -46,10 +46,10 @@ MonoBehaviour:
     m_Value: {x: 0.9094708, y: 0.959918, z: 1, w: -0.53271025}
   midtones:
     m_OverrideState: 1
-    m_Value: {x: 0.95788413, y: 0.71804917, z: 1, w: 0.6168224}
+    m_Value: {x: 0.9899218, y: 1, z: 0.99164146, w: -0.32661578}
   highlights:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0.317757}
+    m_Value: {x: 1, y: 1, z: 1, w: 0.13203612}
   shadowsStart:
     m_OverrideState: 1
     m_Value: 0
@@ -80,7 +80,7 @@ MonoBehaviour:
     m_Value: 1
   threshold:
     m_OverrideState: 1
-    m_Value: 0.23
+    m_Value: 0.66
   intensity:
     m_OverrideState: 1
     m_Value: 0.4
@@ -92,7 +92,7 @@ MonoBehaviour:
     m_Value: 65472
   tint:
     m_OverrideState: 1
-    m_Value: {r: 0.509434, g: 0.4880611, b: 0.46377715, a: 1}
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
   highQualityFiltering:
     m_OverrideState: 1
     m_Value: 1
@@ -125,3 +125,26 @@ MonoBehaviour:
   - {fileID: -786756663396674029}
   - {fileID: -749683460144016951}
   - {fileID: -406052218575921554}
+  - {fileID: 1495671203290184274}
+--- !u!114 &1495671203290184274
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
+  m_Name: LiftGammaGain
+  m_EditorClassIdentifier: 
+  active: 1
+  lift:
+    m_OverrideState: 1
+    m_Value: {x: 0.9873933, y: 1, z: 0.9999994, w: -0.014255169}
+  gamma:
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 1, z: 1, w: -0.042765506}
+  gain:
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 1, z: 1, w: -0.14255166}
