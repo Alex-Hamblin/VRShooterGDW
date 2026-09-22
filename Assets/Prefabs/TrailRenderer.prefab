@@ -76,7 +76,7 @@ LineRenderer:
   m_SortingOrder: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
-  - {x: -31.699312, y: -0.09779978, z: 0.67871475}
+  - {x: -998.4479, y: 17.577797, z: -52.851707}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1
