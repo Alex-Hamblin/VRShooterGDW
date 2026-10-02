@@ -19,6 +19,9 @@ public class Deagle : MonoBehaviour
 
     [SerializeField] GameObject bulletTrail;
 
+    [SerializeField] GameObject lasersight;
+
+
     [SerializeField] bool leftHand;
 
     [SerializeField] bool rightHand;
@@ -26,6 +29,7 @@ public class Deagle : MonoBehaviour
     void Start()
     {
         bulletsLeft = MaxBullets;
+        lasersight.SetActive(false);
     }
 
     // Update is called once per frame
@@ -52,7 +56,7 @@ public class Deagle : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(muzzle.transform.position, muzzle.transform.forward, out hit, 1000f))
             {
-                SpawnBulletTrail(hit.point - muzzle.transform.position);
+                //SpawnBulletTrail(hit.point - muzzle.transform.position);
                 if (hit.transform.gameObject.tag == "Enemy")
                 {
                     
@@ -63,7 +67,7 @@ public class Deagle : MonoBehaviour
             }
             else
             {
-                SpawnBulletTrail(muzzle.transform.forward * 1000);
+                //SpawnBulletTrail(muzzle.transform.forward * 1000);
             }
 
 
@@ -87,12 +91,14 @@ public class Deagle : MonoBehaviour
     {
         if (other.tag == "LeftController")
         {
+            lasersight.SetActive(true);
             leftHand = true;
 
         }
         if (other.tag =="RightController")
         {
             rightHand = true;
+            lasersight.SetActive(true);
         }
     }
     private void OnTriggerExit(Collider other)
@@ -100,11 +106,13 @@ public class Deagle : MonoBehaviour
         if (other.tag == "LeftController")
         {
             leftHand = false;
+            lasersight.SetActive(false);
 
         }
         if (other.tag == "RightController")
         {
             rightHand = false;
+            lasersight.SetActive(false);
         }
     }
 }
