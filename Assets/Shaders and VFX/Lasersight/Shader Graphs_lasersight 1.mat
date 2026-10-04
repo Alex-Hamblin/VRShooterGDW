@@ -54,5 +54,5 @@ Material:
     - _QueueOffset: 0
     - _aplha: 0.8
     m_Colors:
-    - _Color: {r: 0, g: 766.99603, b: 551.7107, a: 0}
+    - _Color: {r: 0, g: 1024, b: 739.8535, a: 0}
   m_BuildTextureStacks: []

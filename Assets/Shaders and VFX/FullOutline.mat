@@ -39,7 +39,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Boolean: 0
-    - _Colour_Threshold: 0.05
+    - _Colour_Threshold: 0
     - _Normal_Threshold: 100
     - _OVERLAY: 1
     - _noise: 2.31

@@ -8,9 +8,10 @@ public class Deagle : MonoBehaviour
     [SerializeField] InputActionReference fireActionLeft;
     [SerializeField] InputActionReference fireActionRight;
 
-    [SerializeField] InputAction newFire;
-    [SerializeField] InputActionProperty ReloadActionLeft;
-    [SerializeField] InputActionProperty ReloadActionRight;
+    [SerializeField] Material restOfGun;
+   
+    //[SerializeField] InputActionReference ReloadActionLeft;
+    [SerializeField] InputActionReference ReloadActionRight;
 
     [SerializeField] int bulletsLeft;
 
@@ -25,11 +26,17 @@ public class Deagle : MonoBehaviour
     [SerializeField] bool leftHand;
 
     [SerializeField] bool rightHand;
+
+    [SerializeField] GameObject Cylinder;
+    [SerializeField] GameObject barrel;
+
+    [SerializeField] bool canFire;
     // Start is called before the first frame update
     void Start()
     {
         bulletsLeft = MaxBullets;
         lasersight.SetActive(false);
+        canFire = true;
     }
 
     // Update is called once per frame
@@ -40,19 +47,19 @@ public class Deagle : MonoBehaviour
         {
             Fire();
         }
-        if (ReloadActionRight.action.WasPressedThisFrame() && rightHand == true || ReloadActionLeft.action.WasPressedThisFrame() && leftHand == true)
+        if (ReloadActionRight.action.WasPressedThisFrame() && rightHand == true || ReloadActionRight.action.WasPressedThisFrame() && leftHand == true)
         {
-            Reload();
+            StartCoroutine(Reload());
         }
 
 
     }
     void Fire()
     {
-        if (bulletsLeft > 0)
+        if (bulletsLeft > 0 && canFire)
         {
-            
-            bulletsLeft++;
+            StartCoroutine(FireAnim());
+            bulletsLeft--;
             RaycastHit hit;
             if (Physics.Raycast(muzzle.transform.position, muzzle.transform.forward, out hit, 1000f))
             {
@@ -73,9 +80,23 @@ public class Deagle : MonoBehaviour
 
         }
     }
-    void Reload()
+    private IEnumerator Reload()
     {
+        canFire = false;
+        lasersight.SetActive(false);
+        gameObject.GetComponent<Animator>().Play("Reload");
+        Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 1f);
+        restOfGun.SetFloat("_alpha", 0.1f);
+        barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
+        barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 1f);
+        yield return new WaitForSeconds(3.1f);
         bulletsLeft = MaxBullets;
+        Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
+        restOfGun.SetFloat("_alpha", 0.0f);
+        barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
+        barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 0f);
+        lasersight.SetActive(true);
+        canFire = true;
     }
     void SpawnBulletTrail(Vector3 hitPos)
     {
@@ -114,5 +135,20 @@ public class Deagle : MonoBehaviour
             rightHand = false;
             lasersight.SetActive(false);
         }
+    }
+    private IEnumerator FireAnim()
+    {
+        canFire = false;
+        gameObject.GetComponent<Animator>().Play("Fire");
+        //Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
+        barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
+        barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 1f);
+        yield return new WaitForSeconds(0.2f);
+        barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
+        barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 0f);
+        //Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
+        yield return new WaitForSeconds(0.3f);
+        
+        canFire = true;
     }
 }
