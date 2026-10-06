@@ -1380,7 +1380,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6628a8996ae8e2f499906a087f5f0d6b, type: 3}
       propertyPath: m_Name
-      value: HandCannon
+      value: HandCannon 1
       objectReference: {fileID: 0}
     - target: {fileID: 6745302439343835087, guid: 6628a8996ae8e2f499906a087f5f0d6b, type: 3}
       propertyPath: m_Materials.Array.size
@@ -1428,9 +1428,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6628a8996ae8e2f499906a087f5f0d6b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7755722026751663932}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6628a8996ae8e2f499906a087f5f0d6b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5848355205854359407}
   m_SourcePrefab: {fileID: 100100000, guid: 6628a8996ae8e2f499906a087f5f0d6b, type: 3}
 --- !u!1 &6081328238414134878 stripped
 GameObject:
@@ -1663,27 +1660,7 @@ MonoBehaviour:
   Cylinder: {fileID: 1235796925318522174}
   barrel: {fileID: 5018017908055774141}
   canFire: 0
---- !u!95 &5848355205854359407
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6081328238414134878}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a1176fea53423b743998b197945a774e, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  animator: {fileID: 0}
 --- !u!4 &6858673804970403044 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6628a8996ae8e2f499906a087f5f0d6b, type: 3}

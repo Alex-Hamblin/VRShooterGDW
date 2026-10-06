@@ -31,12 +31,15 @@ public class Deagle : MonoBehaviour
     [SerializeField] GameObject barrel;
 
     [SerializeField] bool canFire;
+
+    [SerializeField] Animator animator;
     // Start is called before the first frame update
     void Start()
     {
         bulletsLeft = MaxBullets;
         lasersight.SetActive(false);
         canFire = true;
+        
     }
 
     // Update is called once per frame
@@ -84,7 +87,7 @@ public class Deagle : MonoBehaviour
     {
         canFire = false;
         lasersight.SetActive(false);
-        gameObject.GetComponent<Animator>().Play("Reload");
+        animator.Play("Reload");
         Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 1f);
         restOfGun.SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
@@ -114,12 +117,14 @@ public class Deagle : MonoBehaviour
         {
             lasersight.SetActive(true);
             leftHand = true;
+            
 
         }
         if (other.tag =="RightController")
         {
             rightHand = true;
             lasersight.SetActive(true);
+            
         }
     }
     private void OnTriggerExit(Collider other)
@@ -128,18 +133,20 @@ public class Deagle : MonoBehaviour
         {
             leftHand = false;
             lasersight.SetActive(false);
+           
 
         }
         if (other.tag == "RightController")
         {
             rightHand = false;
             lasersight.SetActive(false);
+            
         }
     }
     private IEnumerator FireAnim()
     {
         canFire = false;
-        gameObject.GetComponent<Animator>().Play("Fire");
+        animator.Play("Fire");
         //Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 1f);
