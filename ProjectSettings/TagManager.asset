@@ -9,6 +9,8 @@ TagManager:
   - RightController
   - Enemy
   - Sword
+  - Cube
+  - TutEnemy
   layers:
   - Default
   - TransparentFX

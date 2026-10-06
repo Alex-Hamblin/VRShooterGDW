@@ -73,7 +73,15 @@ public class Deagle : MonoBehaviour
                     hit.transform.gameObject.GetComponent<WalkingEnemy>().DeagleHit();
                     Debug.Log("Hit");
                 }
-                
+                if (hit.transform.gameObject.tag == "TutEnemy")
+                {
+
+                    hit.transform.gameObject.GetComponent<TutorialEnemy>().DeagleHit();
+                    Debug.Log("Hit");
+                }
+
+
+
             }
             else
             {
