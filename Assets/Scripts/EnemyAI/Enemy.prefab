@@ -346,6 +346,7 @@ MonoBehaviour:
   dead: 0
   opacity: 0
   dissapearSpeed: 0
+  agent: {fileID: 0}
 --- !u!95 &5164372166194264601
 Animator:
   serializedVersion: 5
@@ -376,7 +377,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 2030720490828150674}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 2
   m_Speed: 1
   m_Acceleration: 8
   avoidancePriority: 50

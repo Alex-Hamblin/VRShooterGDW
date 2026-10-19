@@ -9,7 +9,7 @@ public class WalkingEnemy : MonoBehaviour
     [SerializeField] float health;
     [SerializeField] bool dead;
     [SerializeField] float opacity;
-
+    bool attack;
     [SerializeField] float dissapearSpeed;
     [SerializeField] NavMeshAgent agent;
 
@@ -23,6 +23,7 @@ public class WalkingEnemy : MonoBehaviour
         health = 100;
         dissapearSpeed = 0.05f;
         Player = GameObject.FindWithTag("Player");
+        attack = false;
     }
 
     // Update is called once per frame
@@ -30,8 +31,16 @@ public class WalkingEnemy : MonoBehaviour
     {
         
         gameObject.GetComponent<MeshRenderer>().material.SetFloat("_alpha",opacity);
+        float dis = Vector3.Distance(Player.transform.position, gameObject.transform.position);
+        if (dis < 100)
+        {
+            attack = true;
+        }
+        if (attack)
+        {
+            agent.SetDestination(Player.transform.position);
+        }
         
-        agent.SetDestination(Player.transform.position);  
         if (dead)
         {
             var material = gameObject.GetComponent<MeshRenderer>().material;
