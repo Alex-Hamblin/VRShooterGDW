@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -34,6 +35,8 @@ public class Deagle : MonoBehaviour
 
     [SerializeField] Animator animator;
     // Start is called before the first frame update
+
+    [SerializeField] TMP_Text ammo;
     void Start()
     {
         bulletsLeft = MaxBullets;
@@ -45,7 +48,7 @@ public class Deagle : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        ammo.text = bulletsLeft.ToString();
         if (fireActionRight.action.WasPressedThisFrame() && rightHand == true || fireActionLeft.action.WasPressedThisFrame() && leftHand == true)
         {
             Fire();

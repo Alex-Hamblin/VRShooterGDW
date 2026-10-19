@@ -37,18 +37,18 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Noise: 7.24
+    - _Noise: 0.35
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Scale: 0.02
     - _True: 0
-    - _alpha: 0.44
-    - _edge: -2.58
+    - _alpha: 0.2
+    - _edge: -0.6
     - _scale: 10
     - _size: 1.09
     - _speed: 19.49
     m_Colors:
-    - _Color: {r: 0, g: 0, b: 0, a: 0}
+    - _Color: {r: 0.08873499, g: 1.1480087, b: 1.1443619, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &8772046274599332385
 MonoBehaviour:
