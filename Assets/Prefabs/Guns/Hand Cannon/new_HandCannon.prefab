@@ -679,6 +679,9 @@ MonoBehaviour:
   muzzle: {fileID: 6161104072737858183}
   bulletTrail: {fileID: 4433980676270367437, guid: 2ca73f25221f16148aebf1fd6fded99d, type: 3}
   lasersight: {fileID: 2117088129458543920}
+  topBarrel: {fileID: 5511602950581627020}
+  bottomBarrel: {fileID: 7092371358236838155}
+  Heat: 0
   leftHand: 0
   rightHand: 0
   Cylinder: {fileID: 5100094208910952451}
@@ -1185,7 +1188,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: b1231ef4d2799cc4a92e84b0e2cf09fc, type: 2}
-  - {fileID: 2100000, guid: 5c49792b18f828f418fd2877ffb6c719, type: 2}
+  - {fileID: 2100000, guid: cfb09df287585ad4d964215471360072, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1663,7 +1666,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: b1231ef4d2799cc4a92e84b0e2cf09fc, type: 2}
-  - {fileID: 2100000, guid: 5c49792b18f828f418fd2877ffb6c719, type: 2}
+  - {fileID: 2100000, guid: cfb09df287585ad4d964215471360072, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

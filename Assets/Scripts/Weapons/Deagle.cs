@@ -23,7 +23,11 @@ public class Deagle : MonoBehaviour
 
     [SerializeField] GameObject lasersight;
 
+    [SerializeField] GameObject topBarrel;
 
+    [SerializeField] GameObject bottomBarrel;
+
+    [SerializeField] float Heat;
     [SerializeField] bool leftHand;
 
     [SerializeField] bool rightHand;
@@ -42,6 +46,7 @@ public class Deagle : MonoBehaviour
         bulletsLeft = MaxBullets;
         lasersight.SetActive(false);
         canFire = true;
+        Heat = 0;
         
     }
 
@@ -57,7 +62,8 @@ public class Deagle : MonoBehaviour
         {
             StartCoroutine(Reload());
         }
-
+        topBarrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_time",Heat);
+        bottomBarrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_time", Heat);
 
     }
     void Fire()
@@ -66,6 +72,7 @@ public class Deagle : MonoBehaviour
         {
             StartCoroutine(FireAnim());
             bulletsLeft--;
+            Heat += 0.125f;
             RaycastHit hit;
             if (Physics.Raycast(muzzle.transform.position, muzzle.transform.forward, out hit, 1000f))
             {
@@ -98,6 +105,7 @@ public class Deagle : MonoBehaviour
     {
         canFire = false;
         lasersight.SetActive(false);
+        Heat =Mathf.Lerp(Heat, 0,1f);
         animator.Play("Reload");
         Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 1f);
         restOfGun.SetFloat("_alpha", 0.1f);

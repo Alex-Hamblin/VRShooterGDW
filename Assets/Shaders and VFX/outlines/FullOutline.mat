@@ -39,11 +39,11 @@ Material:
     m_Ints: []
     m_Floats:
     - _Boolean: 0
-    - _Colour_Threshold: 0
-    - _Normal_Threshold: 100
+    - _Colour_Threshold: 1.7
+    - _Normal_Threshold: 133.5
     - _OVERLAY: 1
-    - _noise: 2.31
-    - _oiwer: 3.05
+    - _noise: 0
+    - _oiwer: 0
     m_Colors:
     - _OutlineColour: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
