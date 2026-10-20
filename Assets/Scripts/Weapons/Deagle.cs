@@ -41,6 +41,7 @@ public class Deagle : MonoBehaviour
     // Start is called before the first frame update
 
     [SerializeField] TMP_Text ammo;
+    bool reloading;
     void Start()
     {
         bulletsLeft = MaxBullets;
@@ -53,6 +54,10 @@ public class Deagle : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (reloading)
+        {
+            canFire = false;
+        }
         ammo.text = bulletsLeft.ToString();
         if (fireActionRight.action.WasPressedThisFrame() && rightHand == true || fireActionLeft.action.WasPressedThisFrame() && leftHand == true)
         {
@@ -64,7 +69,7 @@ public class Deagle : MonoBehaviour
         }
         topBarrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_time",Heat);
         bottomBarrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_time", Heat);
-
+        
     }
     void Fire()
     {
@@ -109,7 +114,9 @@ public class Deagle : MonoBehaviour
     }
     private IEnumerator Reload()
     {
+        
         canFire = false;
+        reloading = true;
         lasersight.SetActive(false);
         Heat =Mathf.Lerp(Heat, 0,1f);
         animator.Play("Reload");
@@ -117,13 +124,15 @@ public class Deagle : MonoBehaviour
         restOfGun.SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 1f);
-        yield return new WaitForSeconds(3.1f);
         bulletsLeft = MaxBullets;
+        yield return new WaitForSeconds(3.1f);
+        
         Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
         restOfGun.SetFloat("_alpha", 0.0f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
         barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 0f);
         lasersight.SetActive(true);
+        reloading = false;
         canFire = true;
     }
     void SpawnBulletTrail(Vector3 hitPos)

@@ -41,12 +41,13 @@ Material:
     - _QueueOffset: 0
     - _alpha: 2.66
     - _alpha_time: 0
-    - _metallic: 0.69
-    - _smoothness: 0.53
+    - _metallic: 1
+    - _smoothness: 0.07
     - _time: 0
     m_Colors:
-    - _Color: {r: 1, g: 0, b: 0, a: 0}
-    - _offset: {r: 0, g: 0, b: 0, a: 0}
+    - _Color: {r: 2.828427, g: 2.828427, b: 2.828427, a: 0}
+    - _offset: {r: 1, g: 1, b: 0, a: 0}
+    - _tiling: {r: 0.6, g: -1.54, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &516799918713639378
 MonoBehaviour:

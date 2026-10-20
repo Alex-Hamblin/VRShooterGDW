@@ -70,7 +70,7 @@ public class FlyingEnemy : MonoBehaviour
         attack = false;
         gameObject.GetComponent<NavMeshAgent>().enabled = false;
         gameObject.GetComponent<Rigidbody>().useGravity = true;
-        gameObject.GetComponent<Rigidbody>().AddExplosionForce(500, gameObject.transform.position+ new Vector3(1,-1,0), 10);
+        gameObject.GetComponent<Rigidbody>().AddExplosionForce(500, new Vector3(Player.transform.position.x - gameObject.transform.position.x * 0.1f, Player.transform.position.y - gameObject.transform.position.y * -0.1f, Player.transform.position.z - gameObject.transform.position.z * 0.1f) ,10);
         
 
         yield return null;
