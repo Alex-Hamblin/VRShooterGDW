@@ -147,12 +147,12 @@ Material:
     - _alpha_time: 0
     - _metallic: -0.98
     - _smoothness: 0
-    - _time: 2.7
+    - _time: 0.5
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _offset: {r: -6.7, g: 14.93, b: 0, a: 0}
-    - _tiling: {r: 2000, g: 4.24, b: 0, a: 0}
+    - _offset: {r: 1, g: 1, b: 0, a: 0}
+    - _tiling: {r: 145.52, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []

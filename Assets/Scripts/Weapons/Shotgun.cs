@@ -27,23 +27,29 @@ public class Shotgun : MonoBehaviour
 
     [SerializeField] GameObject leftBarrel;
     [SerializeField] GameObject rightBarrel;
+    [SerializeField] float heat;
     // Start is called before the first frame update
     void Start()
     {
-        Bullets = 2;
+        heat = 0f;
+        Bullets = 20;
         ProjectileCount = 10;
     }
 
     // Update is called once per frame
     void Update()
     {
+        rightBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", heat);
+        leftBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", heat);
+
         if (fireActionRight.action.WasPressedThisFrame() && rightHand == true || fireActionLeft.action.WasPressedThisFrame() && leftHand == true)
         {
             for (int i = 0; i < ProjectileCount; i++)
             {
                 Fire();
             }
-            
+            heat += 0.5f;
+
         }
         if (ReloadActionRight.action.WasPressedThisFrame() && rightHand == true || ReloadActionRight.action.WasPressedThisFrame() && leftHand == true)
         {
@@ -54,14 +60,7 @@ public class Shotgun : MonoBehaviour
     {
         if (Bullets > 0)
         {
-            if (Bullets == 2)
-            {
-                leftBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", 1);
-            }
-            if (Bullets == 1)
-            {
-                rightBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", 1);
-            }
+            
             Bullets--;
             RaycastHit hit;
             Vector3 dir = muzzle.transform.forward;
@@ -100,9 +99,8 @@ public class Shotgun : MonoBehaviour
     {
         gameObject.GetComponent<Animator>().Play("Reload");
         yield return new WaitForSeconds(1f);
-        rightBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", 0);
-        leftBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", 0);
-        Bullets = 2;
+        heat = 0f;
+        Bullets = 20;
     }
 
     private void OnTriggerStay(Collider other)
