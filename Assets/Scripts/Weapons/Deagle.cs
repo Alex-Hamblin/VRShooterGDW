@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Deagle : MonoBehaviour
 {
@@ -14,9 +15,7 @@ public class Deagle : MonoBehaviour
     //[SerializeField] InputActionReference ReloadActionLeft;
     [SerializeField] InputActionReference ReloadActionRight;
 
-    [SerializeField] int bulletsLeft;
-
-    [SerializeField] int MaxBullets;
+    
     [SerializeField] GameObject muzzle;
 
     [SerializeField] GameObject bulletTrail;
@@ -38,17 +37,21 @@ public class Deagle : MonoBehaviour
     [SerializeField] bool canFire;
 
     [SerializeField] Animator animator;
+
+    [SerializeField] float heatIncreaseRate;
     // Start is called before the first frame update
 
-    [SerializeField] TMP_Text ammo;
+   
+
+    [SerializeField] Slider slider;
     bool reloading;
     void Start()
     {
-        bulletsLeft = MaxBullets;
+        
         lasersight.SetActive(false);
         canFire = true;
         Heat = 0;
-        
+        heatIncreaseRate = 0.125f;
     }
 
     // Update is called once per frame
@@ -58,7 +61,7 @@ public class Deagle : MonoBehaviour
         {
             canFire = false;
         }
-        ammo.text = bulletsLeft.ToString();
+        slider.value = Heat;
         if (fireActionRight.action.WasPressedThisFrame() && rightHand == true || fireActionLeft.action.WasPressedThisFrame() && leftHand == true)
         {
             Fire();
@@ -71,13 +74,28 @@ public class Deagle : MonoBehaviour
         bottomBarrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_time", Heat);
         
     }
+    private void FixedUpdate()
+    {
+        if (Heat > 0.0006f)
+        {
+            Heat -= 0.0006f;
+        }
+        
+        if (Heat >= 1)
+        {
+            StartCoroutine(Reload());
+            Heat -= 0.01f;
+            
+            
+        }
+    }
     void Fire()
     {
-        if (bulletsLeft > 0 && canFire)
+        if (Heat + heatIncreaseRate < 1f && canFire)
         {
             StartCoroutine(FireAnim());
-            bulletsLeft--;
-            Heat += 0.125f;
+           
+            Heat += heatIncreaseRate;
             RaycastHit hit;
             if (Physics.Raycast(muzzle.transform.position, muzzle.transform.forward, out hit, 1000f))
             {
@@ -124,7 +142,7 @@ public class Deagle : MonoBehaviour
         restOfGun.SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 1f);
-        bulletsLeft = MaxBullets;
+       
         yield return new WaitForSeconds(3.1f);
         
         Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
