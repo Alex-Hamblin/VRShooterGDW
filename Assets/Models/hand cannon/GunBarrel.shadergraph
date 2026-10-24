@@ -155,6 +155,9 @@
         },
         {
             "m_Id": "6f9dab1a2888462ab5718ae13943fb69"
+        },
+        {
+            "m_Id": "0ea06008793d44d8a384f3cb73d4f256"
         }
     ],
     "m_GroupDatas": [],
@@ -732,6 +735,73 @@
         "w": 0.0
     },
     "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.GradientNode",
+    "m_ObjectId": "0ea06008793d44d8a384f3cb73d4f256",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Gradient",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -1194.96435546875,
+            "y": 99.48506164550781,
+            "width": 208.0,
+            "height": 104.00000762939453
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "c42f839ae19d47f0b60fc619114f2da6"
+        }
+    ],
+    "synonyms": [
+        "ramp"
+    ],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Value": 0.0,
+    "m_SerializableColorKeys": [
+        {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 0.0
+        },
+        {
+            "x": 0.1706962287425995,
+            "y": 1.3041189908981324,
+            "z": 1.2369105815887452,
+            "w": 0.800000011920929
+        },
+        {
+            "x": 7.724830627441406,
+            "y": 59.01769256591797,
+            "z": 52.69868469238281,
+            "w": 1.0
+        }
+    ],
+    "m_SerializableAlphaKeys": [
+        {
+            "x": 0.0,
+            "y": 0.0
+        },
+        {
+            "x": 1.0,
+            "y": 1.0
+        }
+    ],
+    "m_SerializableMode": 2
 }
 
 {
@@ -1968,15 +2038,15 @@
             "w": 0.0
         },
         {
-            "x": 1.3041189908981324,
-            "y": 0.36058300733566286,
-            "z": 0.16609062254428864,
-            "w": 0.800000011920929
+            "x": 3.9533495903015138,
+            "y": 0.7150654196739197,
+            "z": 0.517454206943512,
+            "w": 0.6764782071113586
         },
         {
-            "x": 5.590880870819092,
-            "y": 1.545852780342102,
-            "z": 0.7120462656021118,
+            "x": 220.26168823242188,
+            "y": 60.90134048461914,
+            "z": 28.052200317382814,
             "w": 1.0
         }
     ],
@@ -3220,6 +3290,18 @@
     "m_Value": 0.0,
     "m_DefaultValue": 0.0,
     "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.GradientMaterialSlot",
+    "m_ObjectId": "c42f839ae19d47f0b60fc619114f2da6",
+    "m_Id": 0,
+    "m_DisplayName": "Out",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3
 }
 
 {
