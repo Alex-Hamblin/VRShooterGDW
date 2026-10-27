@@ -8,11 +8,12 @@ public class FlyingEnemy : MonoBehaviour
 {
     [SerializeField] float health;
     [SerializeField] bool dead;
-   
+    bool canattack;
     bool attack;
     
     [SerializeField] NavMeshAgent agent;
-
+    [SerializeField] GameObject Bullet;
+    [SerializeField] GameObject Shootpoint;
     private GameObject Player;
     
     // Start is called before the first frame update
@@ -21,8 +22,9 @@ public class FlyingEnemy : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         
         health = 100;
-        
+        canattack = true;
         Player = GameObject.FindWithTag("Player");
+        
         attack = false;
     }
 
@@ -40,6 +42,10 @@ public class FlyingEnemy : MonoBehaviour
         {
             agent.SetDestination(Player.transform.position);
         }
+        if (dis < 60 && canattack)
+        {
+            StartCoroutine(attacking());
+        }
         
         
     }
@@ -52,30 +58,73 @@ public class FlyingEnemy : MonoBehaviour
             StartCoroutine(Die());
         }
 
+
     }
+    public void ShotgunHit()
+    {
+        health -= 10;
+        gameObject.GetComponent<VisualEffect>().Play();
+        if (health <= 0)
+        {
+            StartCoroutine(Die());
+        }
+        
+
+    }
+    void SwordHit()
+    {
+        health -= 50;
+        if (health <= 0)
+        {
+
+            StartCoroutine(Die());
+        }
+    }
+
 
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.transform.tag == "Sword")
         {
-            health -= 100;
-            StartCoroutine(Die());
+            SwordHit();
         }
+
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "PlayerBullet")
+        {
+            DeagleHit();
+            Destroy(other.gameObject);
+        }
+    }
+    private void OnTriggerStay(Collider other)
+    {
+        
     }
     private IEnumerator Die()
     {
-        
-        
+        gameObject.GetComponent<FlyingEnemy>().enabled = false;
+        canattack = false;
         dead = true;
         attack = false;
         gameObject.GetComponent<NavMeshAgent>().enabled = false;
         gameObject.GetComponent<Rigidbody>().useGravity = true;
         gameObject.GetComponent<Rigidbody>().AddExplosionForce(500, new Vector3(Player.transform.position.x - gameObject.transform.position.x * 0.1f, Player.transform.position.y - gameObject.transform.position.y * -0.1f, Player.transform.position.z - gameObject.transform.position.z * 0.1f) ,10);
         
-
+        
         yield return null;
         
 
+    }
+    private IEnumerator attacking()
+    {
+        canattack = false;
+        Instantiate(Bullet, Shootpoint.transform.position, Quaternion.identity);
+        
+        yield return new WaitForSeconds(2);
+        canattack = true;
+        
     }
 
 }

@@ -39,6 +39,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_f36c7355d3524da0a9caea8be5c27888_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: a06f314939a9e4844aabe4c7b4b2b60d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Texture2D:
         m_Texture: {fileID: 2800000, guid: 7e45b5b7749d93e4baa70a7908635dcc, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -77,15 +81,15 @@ Material:
     - _alpha_time: 0
     - _metallic: -1.27
     - _smoothness: -10.74
-    - _time: -3.04
+    - _time: -1.29
     m_Colors:
     - _Color: {r: 39.396626, g: 39.396626, b: 39.396626, a: 0}
     - _TexTiling: {r: 1, g: 1, b: 0, a: 0}
     - _Vector2: {r: 1, g: 1, b: 0, a: 0}
     - _Vector2_1: {r: 1, g: 1, b: 0, a: 0}
-    - _offset: {r: 5.64, g: 1.16, b: 0, a: 0}
+    - _offset: {r: -6.72, g: 2, b: 0, a: 0}
     - _texOffset: {r: 1, g: 1, b: 0, a: 0}
-    - _tiling: {r: -781.7, g: 1, b: 0, a: 0}
+    - _tiling: {r: -1.94, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &516799918713639378
 MonoBehaviour:

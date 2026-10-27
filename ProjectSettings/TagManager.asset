@@ -12,6 +12,8 @@ TagManager:
   - Cube
   - TutEnemy
   - Drone
+  - Melee
+  - PlayerBullet
   layers:
   - Default
   - TransparentFX

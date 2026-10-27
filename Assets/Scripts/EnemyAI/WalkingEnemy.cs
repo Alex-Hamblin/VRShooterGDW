@@ -14,6 +14,8 @@ public class WalkingEnemy : MonoBehaviour
     [SerializeField] NavMeshAgent agent;
 
     private GameObject Player;
+
+    [SerializeField] bool inRange;
     
     // Start is called before the first frame update
     void Start()
@@ -47,6 +49,16 @@ public class WalkingEnemy : MonoBehaviour
             material.SetColor("_Emission", Color.red);
             opacity -= dissapearSpeed;
         }
+        if (attack && dis < 3)
+        {
+            inRange = true;
+
+        }
+        if (inRange)
+        {
+
+            StartCoroutine(Attack());
+        }
     }
     public void DeagleHit()
     {
@@ -78,6 +90,13 @@ public class WalkingEnemy : MonoBehaviour
         yield return new WaitForSeconds(1);
         gameObject.SetActive(false);
 
+    }
+    IEnumerator Attack()
+    {
+        inRange = false;
+        gameObject.GetComponent<Animator>().Play("Attack");
+        yield return null;
+        
     }
 
 }

@@ -147,7 +147,7 @@ Material:
     - _alpha_time: 0
     - _metallic: -0.98
     - _smoothness: 0
-    - _time: 0.5
+    - _time: 26.3
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
