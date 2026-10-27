@@ -43,8 +43,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _Boolean: 0
-    - _Colour_Threshold: 1.61
-    - _Normal_Threshold: 108.37
+    - _Colour_Threshold: 0.06
+    - _Normal_Threshold: 188.35
     - _OVERLAY: 1
     - _noise: 0
     - _oiwer: 0
