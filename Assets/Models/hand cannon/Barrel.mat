@@ -81,7 +81,7 @@ Material:
     - _alpha_time: 0
     - _metallic: -1.27
     - _smoothness: 0.77
-    - _time: -1.48
+    - _time: 2.27
     m_Colors:
     - _Color: {r: 39.396626, g: 39.396626, b: 39.396626, a: 0}
     - _TexTiling: {r: 1, g: 1, b: 0, a: 0}

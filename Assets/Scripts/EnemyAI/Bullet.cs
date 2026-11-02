@@ -26,7 +26,13 @@ public class Bullet : MonoBehaviour
         }
         else
         {
-            Destroy(gameObject);
+            //Destroy(gameObject);
+        }
+        if (other.gameObject.tag == "Sword" && gameObject.tag != "PlayerBullet")
+        {
+            gameObject.tag = "PlayerBullet";
+            rb.velocity = rb.velocity * -1;
+            
         }
 
 
@@ -34,11 +40,7 @@ public class Bullet : MonoBehaviour
     private void OnTriggerStay(Collider other)
     {
         
-        if (other.gameObject.tag == "Sword" && gameObject.tag != "PlayerBullet")
-        {
-            rb.velocity = rb.velocity * -1;
-            gameObject.tag = "PlayerBullet";
-        }
+        
     }
 
 }
