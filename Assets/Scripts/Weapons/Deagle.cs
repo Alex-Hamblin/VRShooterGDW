@@ -11,11 +11,11 @@ public class Deagle : MonoBehaviour
     [SerializeField] InputActionReference fireActionRight;
 
     [SerializeField] Material restOfGun;
-   
+
     //[SerializeField] InputActionReference ReloadActionLeft;
     [SerializeField] InputActionReference ReloadActionRight;
 
-    
+
     [SerializeField] GameObject muzzle;
 
     [SerializeField] GameObject bulletTrail;
@@ -41,9 +41,10 @@ public class Deagle : MonoBehaviour
     [SerializeField] float heatIncreaseRate;
     // Start is called before the first frame update
 
-   
+
 
     [SerializeField] Slider slider;
+    [SerializeField] GameObject BulletTrail;
     bool reloading;
     void Start()
     {
@@ -52,11 +53,14 @@ public class Deagle : MonoBehaviour
         canFire = true;
         Heat = 0;
         heatIncreaseRate = 0.125f;
+        
+        //lineRenderer.enabled = false;
     }
 
     // Update is called once per frame
     void Update()
     {
+        
         if (reloading)
         {
             canFire = false;
@@ -99,6 +103,7 @@ public class Deagle : MonoBehaviour
             RaycastHit hit;
             if (Physics.Raycast(muzzle.transform.position, muzzle.transform.forward, out hit, 1000f))
             {
+                SpawnBulletTrail(hit.point - muzzle.transform.position);
                 //SpawnBulletTrail(hit.point - muzzle.transform.position);
                 if (hit.transform.gameObject.tag == "Enemy")
                 {
@@ -108,23 +113,24 @@ public class Deagle : MonoBehaviour
                 }
                 if (hit.transform.gameObject.tag == "TutEnemy")
                 {
-
+                    
                     hit.transform.gameObject.GetComponent<TutorialEnemy>().DeagleHit();
                     Debug.Log("Hit");
                 }
                 if (hit.transform.gameObject.tag == "Drone")
                 {
-
+                    
                     hit.transform.gameObject.GetComponent<FlyingEnemy>().DeagleHit();
                     Debug.Log("Hit");
                 }
+                
 
 
 
             }
             else
             {
-                //SpawnBulletTrail(muzzle.transform.forward * 1000);
+                SpawnBulletTrail(muzzle.transform.forward.normalized );
             }
 
 
@@ -132,7 +138,7 @@ public class Deagle : MonoBehaviour
     }
     private IEnumerator Reload()
     {
-        
+        ;
         canFire = false;
         reloading = true;
         lasersight.SetActive(false);
@@ -144,7 +150,7 @@ public class Deagle : MonoBehaviour
         barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 1f);
        
         yield return new WaitForSeconds(3.1f);
-        
+          
         Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
         restOfGun.SetFloat("_alpha", 0.0f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
@@ -153,16 +159,7 @@ public class Deagle : MonoBehaviour
         reloading = false;
         canFire = true;
     }
-    void SpawnBulletTrail(Vector3 hitPos)
-    {
-        GameObject bulletTrailEffect = Instantiate(bulletTrail, muzzle.transform.position, Quaternion.identity);
-
-        LineRenderer lineRenderer = bulletTrail.GetComponent<LineRenderer>();
-        bulletTrailEffect.transform.position = muzzle.transform.position;
-        lineRenderer.SetPosition(0, Vector3.zero);
-        lineRenderer.SetPosition(1, hitPos);
-        Destroy(bulletTrailEffect, 0.5f);
-    }
+   
     private void OnTriggerStay(Collider other)
     {
         if (other.tag == "LeftController")
@@ -210,4 +207,15 @@ public class Deagle : MonoBehaviour
         
         canFire = true;
     }
+    void SpawnBulletTrail(Vector3 hitPos)
+    {
+        GameObject bulletTrailEffect = Instantiate(bulletTrail, muzzle.transform.position, Quaternion.identity);
+
+        LineRenderer lineRenderer = bulletTrailEffect.GetComponent<LineRenderer>();
+        bulletTrailEffect.transform.position = muzzle.transform.position;
+        lineRenderer.SetPosition(0, Vector3.zero);
+        lineRenderer.SetPosition(1, hitPos);
+        Destroy(bulletTrailEffect, 1f);
+    }
+
 }

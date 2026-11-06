@@ -671,6 +671,7 @@ Transform:
   m_Children:
   - {fileID: 336612066078764617}
   - {fileID: 299427086987788274}
+  - {fileID: 2923634655755345794}
   - {fileID: 540022801769319520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -904,6 +905,7 @@ MonoBehaviour:
   animator: {fileID: 5407095631437491942}
   heatIncreaseRate: 0
   slider: {fileID: 5776920716461992269}
+  lineRenderer: {fileID: 0}
 --- !u!95 &5407095631437491942
 Animator:
   serializedVersion: 5
@@ -1092,6 +1094,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &4330338992298471585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2923634655755345794}
+  m_Layer: 0
+  m_Name: linePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2923634655755345794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330338992298471585}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.50000006, y: 0.50000006, z: -0.49999997, w: -0.49999994}
+  m_LocalPosition: {x: -0.463, y: 0.407, z: 0}
+  m_LocalScale: {x: 2.8693664, y: 2.8693664, z: 27.058191}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1306526269022718095}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4743328270796344838
 GameObject:
   m_ObjectHideFlags: 0
@@ -1307,8 +1340,8 @@ Transform:
   m_GameObject: {fileID: 6161104072737858183}
   serializedVersion: 2
   m_LocalRotation: {x: 0.50000006, y: 0.50000006, z: -0.49999997, w: -0.49999994}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.8693664, y: 2.8693664, z: 27.058191}
+  m_LocalPosition: {x: -0.4516, y: 0.4009, z: 0.005}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1306526269022718095}

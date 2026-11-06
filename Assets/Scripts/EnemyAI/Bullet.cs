@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -33,6 +34,10 @@ public class Bullet : MonoBehaviour
             gameObject.tag = "PlayerBullet";
             rb.velocity = rb.velocity * -1;
             
+        }
+        if (other.tag == "Environment")
+        {
+            Destroy(gameObject);
         }
 
 

@@ -143,6 +143,8 @@ MonoBehaviour:
   ProjectileCount: 10
   leftBarrel: {fileID: 7087426003434357415}
   rightBarrel: {fileID: 1675527198403688230}
+  heat: 0
+  bulletTrail: {fileID: 4433980676270367437, guid: 2ca73f25221f16148aebf1fd6fded99d, type: 3}
 --- !u!65 &3434911432757035235
 BoxCollider:
   m_ObjectHideFlags: 0

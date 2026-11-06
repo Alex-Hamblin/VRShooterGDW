@@ -28,6 +28,8 @@ public class Shotgun : MonoBehaviour
     [SerializeField] GameObject leftBarrel;
     [SerializeField] GameObject rightBarrel;
     [SerializeField] float heat;
+
+    [SerializeField] GameObject bulletTrail;
     // Start is called before the first frame update
     void Start()
     {
@@ -69,9 +71,10 @@ public class Shotgun : MonoBehaviour
             spread += muzzle.transform.up * Random.Range(-1f, 1f);
             spread += muzzle.transform.right * Random.Range(-1f, 1f);
             dir += spread.normalized * Random.Range(0, 0.2f);
+            SpawnBulletTrail(dir * 1000);
             if (Physics.Raycast(muzzle.transform.position, dir, out hit, 1000f))
             {
-                //SpawnBulletTrail(hit.point - muzzle.transform.position);
+                
                 Debug.DrawLine(muzzle.transform.position, hit.point, Color.green, 10f);
                 if (hit.transform.gameObject.tag == "Enemy")
                 {
@@ -101,6 +104,16 @@ public class Shotgun : MonoBehaviour
         yield return new WaitForSeconds(1f);
         heat = 0f;
         Bullets = 20;
+    }
+    void SpawnBulletTrail(Vector3 hitPos)
+    {
+        GameObject bulletTrailEffect = Instantiate(bulletTrail, muzzle.transform.position, Quaternion.identity);
+
+        LineRenderer lineRenderer = bulletTrailEffect.GetComponent<LineRenderer>();
+        bulletTrailEffect.transform.position = muzzle.transform.position;
+        lineRenderer.SetPosition(0, Vector3.zero);
+        lineRenderer.SetPosition(1, hitPos);
+        Destroy(bulletTrailEffect, 1f);
     }
 
     private void OnTriggerStay(Collider other)
