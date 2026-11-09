@@ -349,6 +349,7 @@ MonoBehaviour:
   opacity: 0
   dissapearSpeed: 0
   agent: {fileID: 0}
+  inRange: 0
 --- !u!95 &5164372166194264601
 Animator:
   serializedVersion: 5
@@ -421,8 +422,8 @@ Transform:
   m_GameObject: {fileID: 8437963416342193338}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.01, y: 0.2534, z: 1.6297}
-  m_LocalScale: {x: 1.6900718, y: 1.5069375, z: 3.147758}
+  m_LocalPosition: {x: 0.0187, y: 0.27, z: 1.6297}
+  m_LocalScale: {x: 0.76369196, y: 0.061348327, z: 3.147758}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3194237545488249609}
@@ -455,7 +456,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 5bab3815ddfcf1c41bd9922e02b4fd5c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
