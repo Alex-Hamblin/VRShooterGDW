@@ -46,7 +46,7 @@ Material:
     - _QueueOffset: 0
     - _Scale: 0.01
     - _True: 0
-    - _alpha: 0.1
+    - _alpha: 0
     - _edge: 0.91
     - _scale: 10
     - _size: 0.53
