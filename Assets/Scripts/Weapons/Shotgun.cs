@@ -94,6 +94,10 @@ public class Shotgun : MonoBehaviour
                     hit.transform.gameObject.GetComponent<FlyingEnemy>().DeagleHit();
                     Debug.Log("Hit");
                 }
+                if (hit.transform.gameObject.tag == "Boss")
+                {
+                    hit.transform.gameObject.GetComponent<BossEnemy>().ShotgunHit();
+                }
             }
             
         }

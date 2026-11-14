@@ -43,11 +43,20 @@ Material:
     m_Ints: []
     m_Floats:
     - _Boolean: 0
-    - _Colour_Threshold: 0.06
-    - _Normal_Threshold: 188.35
+    - _Colour_Threshold: 33.37
+    - _Fullscreen_AlphaBlendOperation: 0
+    - _Fullscreen_BlendMode: 1
+    - _Fullscreen_ColorBlendOperation: 0
+    - _Fullscreen_DepthTest: 2
+    - _Fullscreen_DepthWrite: 0
+    - _Fullscreen_DstAlphaBlend: 10
+    - _Fullscreen_DstColorBlend: 10
+    - _Fullscreen_SrcAlphaBlend: 1
+    - _Fullscreen_SrcColorBlend: 5
+    - _Normal_Threshold: 0.62
     - _OVERLAY: 1
     - _noise: 0
     - _oiwer: 0
     m_Colors:
-    - _OutlineColour: {r: 0, g: 0, b: 0, a: 0}
+    - _OutlineColour: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []

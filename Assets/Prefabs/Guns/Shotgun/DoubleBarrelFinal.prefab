@@ -61,7 +61,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bc45656a23c912846b586121c895de12, type: 2}
+  - {fileID: 2100000, guid: d74d0195a39d65241b5f35a6dacd61b6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -144,7 +144,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bc45656a23c912846b586121c895de12, type: 2}
+  - {fileID: 2100000, guid: d74d0195a39d65241b5f35a6dacd61b6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -202,6 +202,7 @@ Transform:
   m_Children:
   - {fileID: 8675395137488045670}
   - {fileID: 1157611228968962802}
+  - {fileID: 13102661795134282}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -180.904, z: 0}
 --- !u!114 &4017303962751364636
@@ -348,7 +349,7 @@ MonoBehaviour:
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
   m_StartingInteractionStrengthFilters: []
-  m_AttachTransform: {fileID: 0}
+  m_AttachTransform: {fileID: 13102661795134282}
   m_SecondaryAttachTransform: {fileID: 0}
   m_UseDynamicAttach: 0
   m_MatchAttachPosition: 1
@@ -520,7 +521,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bc45656a23c912846b586121c895de12, type: 2}
+  - {fileID: 2100000, guid: d74d0195a39d65241b5f35a6dacd61b6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -710,7 +711,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bc45656a23c912846b586121c895de12, type: 2}
+  - {fileID: 2100000, guid: d74d0195a39d65241b5f35a6dacd61b6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -757,7 +758,7 @@ Transform:
   m_GameObject: {fileID: 3950361070708066409}
   serializedVersion: 2
   m_LocalRotation: {x: 0.50000006, y: -0.5, z: 0.5, w: -0.5}
-  m_LocalPosition: {x: 0.6112381, y: 0.6123109, z: -0.0029726103}
+  m_LocalPosition: {x: 0.479, y: 0.602, z: -0.003}
   m_LocalScale: {x: 3.989099, y: 4.4375997, z: 5.3430176}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -824,7 +825,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bc45656a23c912846b586121c895de12, type: 2}
+  - {fileID: 2100000, guid: d74d0195a39d65241b5f35a6dacd61b6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -907,7 +908,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bc45656a23c912846b586121c895de12, type: 2}
+  - {fileID: 2100000, guid: d74d0195a39d65241b5f35a6dacd61b6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1097,7 +1098,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bc45656a23c912846b586121c895de12, type: 2}
+  - {fileID: 2100000, guid: d74d0195a39d65241b5f35a6dacd61b6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1119,3 +1120,34 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6636072855115881824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 13102661795134282}
+  m_Layer: 0
+  m_Name: GrabPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &13102661795134282
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6636072855115881824}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.288, y: 0.468, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3999145479457567000}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}

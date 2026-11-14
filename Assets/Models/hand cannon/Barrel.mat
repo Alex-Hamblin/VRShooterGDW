@@ -79,17 +79,17 @@ Material:
     - _QueueOffset: 0
     - _alpha: 2.66
     - _alpha_time: 0
-    - _metallic: -1.27
+    - _metallic: 3.08
     - _smoothness: 0.77
     - _time: 0
     m_Colors:
-    - _Color: {r: 39.396626, g: 39.396626, b: 39.396626, a: 0}
+    - _Color: {r: 4.8671436, g: 1.4216579, b: 0, a: 0.019607844}
     - _TexTiling: {r: 1, g: 1, b: 0, a: 0}
     - _Vector2: {r: 1, g: 1, b: 0, a: 0}
     - _Vector2_1: {r: 1, g: 1, b: 0, a: 0}
-    - _offset: {r: -6.72, g: 2, b: 0, a: 0}
+    - _offset: {r: -6.7, g: 2, b: 0, a: 0}
     - _texOffset: {r: 1, g: 1, b: 0, a: 0}
-    - _tiling: {r: -1.94, g: 0, b: 0, a: 0}
+    - _tiling: {r: -2.4, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &516799918713639378
 MonoBehaviour:

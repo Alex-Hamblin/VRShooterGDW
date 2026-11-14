@@ -98,7 +98,7 @@ public class Deagle : MonoBehaviour
         if (Heat + heatIncreaseRate < 1f && canFire)
         {
             StartCoroutine(FireAnim());
-           
+           gameObject.GetComponent<AudioSource>().Play();
             Heat += heatIncreaseRate;
             RaycastHit hit;
             if (Physics.Raycast(muzzle.transform.position, muzzle.transform.forward, out hit, 1000f))
@@ -123,7 +123,11 @@ public class Deagle : MonoBehaviour
                     hit.transform.gameObject.GetComponent<FlyingEnemy>().DeagleHit();
                     Debug.Log("Hit");
                 }
-                
+                if (hit.transform.gameObject.tag == "Boss")
+                {
+                    hit.transform.gameObject.GetComponent<BossEnemy>().DeagleHit();
+                }
+
 
 
 

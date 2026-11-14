@@ -21,7 +21,7 @@ public class Portal : MonoBehaviour
     {
         if (other.gameObject.tag == "LeftController" || other.gameObject.tag == "RightController")
         {
-            SceneManager.LoadScene("Cyberpunk");
+            SceneManager.LoadScene("portalRoom");
 
         }
     }

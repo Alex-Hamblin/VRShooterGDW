@@ -22,7 +22,7 @@ public class WalkingEnemy : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         opacity = 1f;
-        health = 100;
+        health = 200;
         dissapearSpeed = 0.05f;
         Player = GameObject.FindWithTag("Player");
         attack = false;

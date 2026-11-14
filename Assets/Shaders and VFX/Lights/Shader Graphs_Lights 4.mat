@@ -64,7 +64,7 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _Color: {r: 38.93715, g: 0, b: 31.158007, a: 0}
+    - _Color: {r: 8.474191, g: 0, b: 6.781156, a: 0}
     - _Tiling: {r: 1.75, g: 1, b: 0, a: 0}
     - _offset: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

@@ -4,25 +4,23 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class Manager : MonoBehaviour
 {
-    [SerializeField] InputActionReference Reset;
+    
+    [SerializeField] public bool bossCheckpoint1;
+    [SerializeField] public bool bossCheckpoint2;
     // Start is called before the first frame update
+
+
     void Start()
     {
-        
+        DontDestroyOnLoad(gameObject);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Reset.action.WasPressedThisFrame())
-        {
-           Array arr = GameObject.FindGameObjectsWithTag("Enemy");
-            foreach (var item in arr)
-            {
-                gameObject.SetActive(true);
-            }
-        }
+        
     }
 }

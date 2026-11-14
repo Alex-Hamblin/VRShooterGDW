@@ -23,6 +23,7 @@ public class Bullet : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             other.gameObject.GetComponent<Player>().Health -= 20;
+            other.gameObject.GetComponent<Player>().alphaValue = 1;
             Destroy(gameObject);
         }
         else
