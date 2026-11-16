@@ -30,9 +30,12 @@ public class Shotgun : MonoBehaviour
     [SerializeField] float heat;
 
     [SerializeField] GameObject bulletTrail;
+
+    [SerializeField] GameObject Particles;
     // Start is called before the first frame update
     void Start()
     {
+        Particles.SetActive(false);
         heat = 0f;
         Bullets = 20;
         ProjectileCount = 10;
@@ -43,7 +46,10 @@ public class Shotgun : MonoBehaviour
     {
         rightBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", heat);
         leftBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", heat);
-
+        if (Bullets == 0)
+        {
+            Particles.SetActive (true);
+        }
         if (fireActionRight.action.WasPressedThisFrame() && rightHand == true || fireActionLeft.action.WasPressedThisFrame() && leftHand == true)
         {
             for (int i = 0; i < ProjectileCount; i++)
@@ -104,8 +110,10 @@ public class Shotgun : MonoBehaviour
     }
     IEnumerator Reload()
     {
+        Particles.SetActive(true);
         gameObject.GetComponent<Animator>().Play("Reload");
         yield return new WaitForSeconds(1f);
+        Particles.SetActive(false);
         heat = 0f;
         Bullets = 20;
     }

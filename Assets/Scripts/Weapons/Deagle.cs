@@ -45,10 +45,13 @@ public class Deagle : MonoBehaviour
 
     [SerializeField] Slider slider;
     [SerializeField] GameObject BulletTrail;
+
+
+    [SerializeField] GameObject Particles;
     bool reloading;
     void Start()
     {
-        
+        Particles.SetActive(false);
         lasersight.SetActive(false);
         canFire = true;
         Heat = 0;
@@ -142,7 +145,7 @@ public class Deagle : MonoBehaviour
     }
     private IEnumerator Reload()
     {
-        ;
+        Particles.SetActive(true);
         canFire = false;
         reloading = true;
         lasersight.SetActive(false);
@@ -154,7 +157,7 @@ public class Deagle : MonoBehaviour
         barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 1f);
        
         yield return new WaitForSeconds(3.1f);
-          
+          Particles.SetActive(false);
         Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
         restOfGun.SetFloat("_alpha", 0.0f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
