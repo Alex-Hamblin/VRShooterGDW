@@ -136,12 +136,12 @@ GameObject:
   - component: {fileID: 26886098}
   - component: {fileID: 26886097}
   m_Layer: 0
-  m_Name: Cube (23)
+  m_Name: portal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &26886097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22455,6 +22455,7 @@ MonoBehaviour:
   opacity: 0
   dissapearSpeed: 0
   door: {fileID: 354578896}
+  portal: {fileID: 26886096}
 --- !u!1001 &983075028
 PrefabInstance:
   m_ObjectHideFlags: 0

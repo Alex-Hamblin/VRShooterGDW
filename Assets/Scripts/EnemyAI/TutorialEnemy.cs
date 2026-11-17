@@ -11,6 +11,8 @@ public class TutorialEnemy : MonoBehaviour
 
     [SerializeField] float dissapearSpeed;
     [SerializeField] GameObject door;
+
+    [SerializeField] GameObject portal;
     
     // Start is called before the first frame update
     void Start()
@@ -58,6 +60,7 @@ public class TutorialEnemy : MonoBehaviour
         
         dead = true;
         door.SetActive(false);
+        portal.SetActive(true);
         gameObject.GetComponent<CapsuleCollider>().enabled = false;
         gameObject.GetComponent<Rigidbody>().useGravity = false;
         yield return new WaitForSeconds(1);

@@ -45,6 +45,7 @@ public class Katana : MonoBehaviour
 
         }
     }
+
     private void OnTriggerStay(Collider other)
     {
         if (other.gameObject.tag == "LeftController")
@@ -71,4 +72,5 @@ public class Katana : MonoBehaviour
             rightCheck=false;
         }
     }
+    
 }
