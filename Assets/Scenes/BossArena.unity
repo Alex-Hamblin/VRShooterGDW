@@ -7744,7 +7744,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!195 &1154417702
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -7911,7 +7911,7 @@ VFXRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1154417701}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -9624,6 +9624,10 @@ PrefabInstance:
     - target: {fileID: 2655215478062614778, guid: ed6783f2e2f0d774c847c4d028e3eedf, type: 3}
       propertyPath: m_Name
       value: new_HandCannon (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3619104574784775070, guid: ed6783f2e2f0d774c847c4d028e3eedf, type: 3}
+      propertyPath: aaa.m_Name
+      value: Aaa
       objectReference: {fileID: 0}
     - target: {fileID: 4867859770339531496, guid: ed6783f2e2f0d774c847c4d028e3eedf, type: 3}
       propertyPath: m_AnchorMax.x
