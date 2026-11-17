@@ -5039,6 +5039,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SwordATes3t_low
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: afb1fe0498f10ca4ca5290e81c0ff8bb, type: 3}
+      propertyPath: m_TagString
+      value: Sword
+      objectReference: {fileID: 0}
     - target: {fileID: 5107035058403092787, guid: afb1fe0498f10ca4ca5290e81c0ff8bb, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -5189,6 +5193,9 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1322c5d1848036a40b91e8d63637f748, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 6446515781421957640}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1322c5d1848036a40b91e8d63637f748, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1077744893991834364}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1322c5d1848036a40b91e8d63637f748, type: 3}
       insertIndex: -1
@@ -5202,6 +5209,22 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1322c5d1848036a40b91e8d63637f748, type: 3}
   m_PrefabInstance: {fileID: 5500091487213734407}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6446515781421957640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4653671698787956566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d52fcc9a6ecd28240a7b2d79a6b4e748, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Left: {fileID: 0}
+  right: {fileID: 0}
+  leftCheck: 0
+  rightCheck: 0
 --- !u!65 &1077744893991834364
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5221,8 +5244,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.11674447, y: 0.1340908, z: 0.48894897}
-  m_Center: {x: 0.00007289078, y: 0.010095344, z: 0.226536}
+  m_Size: {x: 0.11674447, y: 0.09285621, z: 0.5426037}
+  m_Center: {x: 0.00007289091, y: 0.07870465, z: 0.25336364}
 --- !u!54 &4938668784682434947
 Rigidbody:
   m_ObjectHideFlags: 0

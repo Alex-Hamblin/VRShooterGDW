@@ -4,18 +4,21 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 
 public class Deagle : MonoBehaviour
 {
     [SerializeField] InputActionReference fireActionLeft;
     [SerializeField] InputActionReference fireActionRight;
 
+    [SerializeField] GameObject RumbleLeft;
+    [SerializeField] GameObject RumbleRight;
     [SerializeField] Material restOfGun;
 
     //[SerializeField] InputActionReference ReloadActionLeft;
     [SerializeField] InputActionReference ReloadActionRight;
 
-
+    [SerializeField] InputAction aaa;
     [SerializeField] GameObject muzzle;
 
     [SerializeField] GameObject bulletTrail;
@@ -72,6 +75,7 @@ public class Deagle : MonoBehaviour
         if (fireActionRight.action.WasPressedThisFrame() && rightHand == true || fireActionLeft.action.WasPressedThisFrame() && leftHand == true)
         {
             Fire();
+            
         }
         if (ReloadActionRight.action.WasPressedThisFrame() && rightHand == true || ReloadActionRight.action.WasPressedThisFrame() && leftHand == true)
         {
@@ -95,11 +99,27 @@ public class Deagle : MonoBehaviour
             
             
         }
+        if (Heat + heatIncreaseRate >1 && !reloading)
+        {
+            Particles.SetActive(true);
+        }
+        else if (heatIncreaseRate + Heat < 1 && !reloading)
+        {
+            Particles.SetActive(false);
+        }
     }
     void Fire()
     {
         if (Heat + heatIncreaseRate < 1f && canFire)
         {
+            if (leftHand)
+            {
+                RumbleLeft.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.3f, 0.5f);
+            }
+            if (rightHand)
+            {
+                RumbleRight.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.3f, 0.5f);
+            }
             StartCoroutine(FireAnim());
            gameObject.GetComponent<AudioSource>().Play();
             Heat += heatIncreaseRate;
@@ -135,6 +155,7 @@ public class Deagle : MonoBehaviour
 
 
             }
+            
             else
             {
                 SpawnBulletTrail(muzzle.transform.forward.normalized );
@@ -152,14 +173,14 @@ public class Deagle : MonoBehaviour
         Heat =Mathf.Lerp(Heat, 0,1f);
         animator.Play("Reload");
         Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 1f);
-        restOfGun.SetFloat("_alpha", 0.1f);
+        //restOfGun.SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0.1f);
         barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 1f);
        
         yield return new WaitForSeconds(3.1f);
           Particles.SetActive(false);
         Cylinder.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
-        restOfGun.SetFloat("_alpha", 0.0f);
+        //restOfGun.SetFloat("_alpha", 0.0f);
         barrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_alpha", 0);
         barrel.GetComponent<MeshRenderer>().materials[1].SetFloat("_alpha", 0f);
         lasersight.SetActive(true);
@@ -172,14 +193,16 @@ public class Deagle : MonoBehaviour
         if (other.tag == "LeftController")
         {
             lasersight.SetActive(true);
+            RumbleLeft = other.gameObject;
             leftHand = true;
-            
 
+         
         }
         if (other.tag =="RightController")
         {
             rightHand = true;
             lasersight.SetActive(true);
+            RumbleRight = other.gameObject;
             
         }
     }
@@ -189,13 +212,14 @@ public class Deagle : MonoBehaviour
         {
             leftHand = false;
             lasersight.SetActive(false);
-           
+            RumbleLeft = null;
 
         }
         if (other.tag == "RightController")
         {
             rightHand = false;
             lasersight.SetActive(false);
+            RumbleRight= null;
             
         }
     }

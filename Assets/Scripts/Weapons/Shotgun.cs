@@ -4,6 +4,7 @@ using System.Globalization;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 
 
 public class Shotgun : MonoBehaviour
@@ -13,6 +14,8 @@ public class Shotgun : MonoBehaviour
     [SerializeField] InputActionReference fireActionLeft;
     [SerializeField] InputActionReference fireActionRight;
 
+    [SerializeField] GameObject rumbleLeft;
+    [SerializeField] GameObject rumbleRight;
 
     [SerializeField] InputActionReference ReloadActionRight;
 
@@ -46,12 +49,27 @@ public class Shotgun : MonoBehaviour
     {
         rightBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", heat);
         leftBarrel.GetComponent<MeshRenderer>().materials[0].SetFloat("_time", heat);
-        if (Bullets == 0)
+        if (heat >= 1)
         {
             Particles.SetActive (true);
         }
+        else
+        {
+            Particles.SetActive(false);
+        }
         if (fireActionRight.action.WasPressedThisFrame() && rightHand == true || fireActionLeft.action.WasPressedThisFrame() && leftHand == true)
         {
+            if (heat <= 1 && Bullets > 0)
+            {
+                if (leftHand)
+                {
+                    rumbleLeft.gameObject.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.6f, 0.5f);
+                }
+                if (rightHand)
+                {
+                    rumbleRight.gameObject.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.6f, 0.5f);
+                }
+            }
             for (int i = 0; i < ProjectileCount; i++)
             {
                 Fire();
@@ -134,13 +152,13 @@ public class Shotgun : MonoBehaviour
         {
             
             leftHand = true;
-
+            rumbleLeft = other.gameObject;
 
         }
         if (other.tag == "RightController")
         {
             rightHand = true;
-           
+           rumbleRight = other.gameObject;
 
         }
     }
@@ -149,15 +167,15 @@ public class Shotgun : MonoBehaviour
         if (other.tag == "LeftController")
         {
             leftHand = false;
-            
 
+            rumbleLeft = null;
 
         }
         if (other.tag == "RightController")
         {
             rightHand = false;
             
-
+            rumbleRight = null;
         }
     }
 }

@@ -891,6 +891,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fireActionLeft: {fileID: -5982496924579745919, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   fireActionRight: {fileID: 83097790271614945, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  RumbleLeft: {fileID: 0}
+  RumbleRight: {fileID: 0}
   restOfGun: {fileID: 2100000, guid: b1231ef4d2799cc4a92e84b0e2cf09fc, type: 2}
   ReloadActionRight: {fileID: -5709475714977208895, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   muzzle: {fileID: 6161104072737858183}
