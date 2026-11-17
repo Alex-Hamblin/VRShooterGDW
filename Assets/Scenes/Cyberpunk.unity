@@ -33693,8 +33693,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: fcc0545ea3d5c5d4a9bbbe2febbff93c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 727089467}
   m_SourcePrefab: {fileID: 100100000, guid: fcc0545ea3d5c5d4a9bbbe2febbff93c, type: 3}
+--- !u!1 &727089466 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8164078558771037576, guid: fcc0545ea3d5c5d4a9bbbe2febbff93c, type: 3}
+  m_PrefabInstance: {fileID: 727089465}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &727089467
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727089466}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7.0938706, y: 21.243761, z: 6.6903734}
+  m_Center: {x: -0.20174752, y: 10.831937, z: 0}
 --- !u!1 &729226169
 GameObject:
   m_ObjectHideFlags: 0
@@ -51548,8 +51577,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: fcc0545ea3d5c5d4a9bbbe2febbff93c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1295227262}
   m_SourcePrefab: {fileID: 100100000, guid: fcc0545ea3d5c5d4a9bbbe2febbff93c, type: 3}
+--- !u!1 &1295227261 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8164078558771037576, guid: fcc0545ea3d5c5d4a9bbbe2febbff93c, type: 3}
+  m_PrefabInstance: {fileID: 1295227260}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1295227262
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1295227261}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7.093872, y: 21.243761, z: 6.690375}
+  m_Center: {x: -0.20174852, y: 10.831937, z: -0.00000762977}
 --- !u!1001 &1295512742
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54534,13 +54592,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c14aaf24c775ba42ae3ce526ee04a28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1368315744}
   m_SourcePrefab: {fileID: 100100000, guid: 7c14aaf24c775ba42ae3ce526ee04a28, type: 3}
 --- !u!4 &1368315742 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7c14aaf24c775ba42ae3ce526ee04a28, type: 3}
   m_PrefabInstance: {fileID: 1368315741}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1368315743 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c14aaf24c775ba42ae3ce526ee04a28, type: 3}
+  m_PrefabInstance: {fileID: 1368315741}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1368315744
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368315743}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2138346559525561384, guid: 7c14aaf24c775ba42ae3ce526ee04a28, type: 3}
 --- !u!1 &1370556146
 GameObject:
   m_ObjectHideFlags: 0
