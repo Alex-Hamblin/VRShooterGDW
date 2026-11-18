@@ -38540,6 +38540,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.5006791
       objectReference: {fileID: 0}
+    - target: {fileID: 1716670376031664459, guid: 0e9102edc5a1f34428405a1795c440a4, type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: d41bb44e1c66aad4c8f2bbe1d4ba1917, type: 2}
     - target: {fileID: 1737330694239047019, guid: 0e9102edc5a1f34428405a1795c440a4, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -50091,7 +50095,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: ea9bd7eb6695926499df1a42fe06cd0f, type: 2}
+  m_NavMeshData: {fileID: 0}
   m_BuildHeightMesh: 0
 --- !u!95 &1249617924
 Animator:

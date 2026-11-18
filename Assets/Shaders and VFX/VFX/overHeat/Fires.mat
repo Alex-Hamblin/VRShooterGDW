@@ -52,8 +52,8 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _density: 6.19
-    - _speed: 27.48
+    - _density: 10
+    - _speed: 57.32
     m_Colors:
-    - _Color: {r: 220.26176, g: 0, b: 0, a: 0}
+    - _Color: {r: 0.10754968, g: 0.10754968, b: 0.10754968, a: 0}
   m_BuildTextureStacks: []
