@@ -46,7 +46,7 @@ Material:
     - _size: -12.35
     - _speed: 10
     m_Colors:
-    - _Color: {r: 6.078084, g: 8.146491, b: 8.648012, a: 0}
+    - _Color: {r: 138.80582, g: 20.03137, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &7957936124258948222
 MonoBehaviour:

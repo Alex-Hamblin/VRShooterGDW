@@ -13,12 +13,12 @@ public class TutorialEnemy : MonoBehaviour
     [SerializeField] GameObject door;
 
     [SerializeField] GameObject portal;
-    
+    [SerializeField] public ParticleSystem hit;
     // Start is called before the first frame update
     void Start()
     {
         opacity = 1f;
-        health = 50;
+        health = 500;
         dissapearSpeed = 0.05f;
     }
 
@@ -37,8 +37,11 @@ public class TutorialEnemy : MonoBehaviour
     }
     public void DeagleHit()
     {
-        health -= 50;
+        //health -= 50;
+        hit.Play();
+
         gameObject.GetComponent<VisualEffect>().Play();
+
         if (health <= 0)
         {
             StartCoroutine(Die());

@@ -12,6 +12,7 @@ public class WalkingEnemy : MonoBehaviour
     bool attack;
     [SerializeField] float dissapearSpeed;
     [SerializeField] NavMeshAgent agent;
+    [SerializeField] public ParticleSystem hit;
 
     private GameObject Player;
 
@@ -63,6 +64,7 @@ public class WalkingEnemy : MonoBehaviour
     public void DeagleHit()
     {
         health -= 50;
+        hit.Play();
         gameObject.GetComponent<VisualEffect>().Play();
         if (health <= 0)
         {

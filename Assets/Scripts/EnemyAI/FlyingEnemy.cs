@@ -10,7 +10,7 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] bool dead;
     bool canattack;
     bool attack;
-    
+    [SerializeField] public ParticleSystem hit;
     [SerializeField] NavMeshAgent agent;
     [SerializeField] GameObject Bullet;
     [SerializeField] GameObject Shootpoint;
@@ -53,6 +53,7 @@ public class FlyingEnemy : MonoBehaviour
     {
         health -= 50;
         gameObject.GetComponent<VisualEffect>().Play();
+        hit.Play();
         if (health <= 0)
         {
             StartCoroutine(Die());
@@ -110,7 +111,6 @@ public class FlyingEnemy : MonoBehaviour
         attack = false;
         gameObject.GetComponent<NavMeshAgent>().enabled = false;
         gameObject.GetComponent<Rigidbody>().useGravity = true;
-        gameObject.GetComponent<Rigidbody>().AddExplosionForce(500, new Vector3(Player.transform.position.x - gameObject.transform.position.x * 0.1f, Player.transform.position.y - gameObject.transform.position.y * -0.1f, Player.transform.position.z - gameObject.transform.position.z * 0.1f) ,10);
         
         
         yield return null;

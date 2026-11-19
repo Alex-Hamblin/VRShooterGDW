@@ -51,6 +51,8 @@ public class Deagle : MonoBehaviour
 
 
     [SerializeField] GameObject Particles;
+
+    [SerializeField] ParticleSystem shoteffect;
     bool reloading;
     void Start()
     {
@@ -114,15 +116,16 @@ public class Deagle : MonoBehaviour
         {
             if (leftHand)
             {
-                RumbleLeft.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.3f, 0.5f);
+                RumbleLeft.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.3f, 0.2f);
             }
             if (rightHand)
             {
-                RumbleRight.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.3f, 0.5f);
+                RumbleRight.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.3f, 0.2f);
             }
             StartCoroutine(FireAnim());
            gameObject.GetComponent<AudioSource>().Play();
             Heat += heatIncreaseRate;
+            shoteffect.Play();
             RaycastHit hit;
             if (Physics.Raycast(muzzle.transform.position, muzzle.transform.forward, out hit, 1000f))
             {
@@ -131,19 +134,33 @@ public class Deagle : MonoBehaviour
                 if (hit.transform.gameObject.tag == "Enemy")
                 {
                     
+                    
+                    hit.transform.gameObject.GetComponent<WalkingEnemy>().hit.transform.position = hit.point;
+                    Vector3 dir = hit.transform.position - transform.position;
+                    Vector3 look = -dir;
+                    hit.transform.gameObject.GetComponent<WalkingEnemy>().hit.transform.rotation = Quaternion.LookRotation(-look);
                     hit.transform.gameObject.GetComponent<WalkingEnemy>().DeagleHit();
                     Debug.Log("Hit");
                 }
                 if (hit.transform.gameObject.tag == "TutEnemy")
                 {
+                    hit.transform.gameObject.GetComponent<TutorialEnemy>().hit.transform.position = hit.point;
+                    Vector3 dir = hit.transform.position - transform.position;
+                    Vector3 look = -dir;
+                    hit.transform.gameObject.GetComponent<TutorialEnemy>().hit.transform.rotation = Quaternion.LookRotation(-look);
                     
                     hit.transform.gameObject.GetComponent<TutorialEnemy>().DeagleHit();
+                    
                     Debug.Log("Hit");
                 }
                 if (hit.transform.gameObject.tag == "Drone")
                 {
-                    
+                    hit.transform.gameObject.GetComponent<FlyingEnemy>().hit.transform.position = hit.point;
+                    Vector3 dir = hit.transform.position - transform.position;
+                    Vector3 look = -dir;
+                    hit.transform.gameObject.GetComponent<FlyingEnemy>().hit.transform.rotation = Quaternion.LookRotation(-look);
                     hit.transform.gameObject.GetComponent<FlyingEnemy>().DeagleHit();
+
                     Debug.Log("Hit");
                 }
                 if (hit.transform.gameObject.tag == "Boss")
@@ -246,7 +263,7 @@ public class Deagle : MonoBehaviour
         bulletTrailEffect.transform.position = muzzle.transform.position;
         lineRenderer.SetPosition(0, Vector3.zero);
         lineRenderer.SetPosition(1, hitPos);
-        Destroy(bulletTrailEffect, 1f);
+        Destroy(bulletTrailEffect, 0.5f);
     }
 
 }
