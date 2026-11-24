@@ -21,10 +21,10 @@ public class annoyance : MonoBehaviour
     {
         Glitch.SetFloat("_power", power);
         Glitch.SetFloat("_alpha", alpha);
-        if (check && power <= 0)
+        if (check && power >= 0)
         {
             alpha = 1f;
-            power -= 0.04f;
+            power -= 0.02f;
         }
     }
     private void OnTriggerEnter(Collider other)
@@ -39,7 +39,7 @@ public class annoyance : MonoBehaviour
     {
         alpha = 1f;
         check = true;
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(3);
         SceneManager.LoadScene("Cyberpunk");
     }
 }

@@ -69,10 +69,12 @@ public class Shotgun : MonoBehaviour
             {
                 if (leftHand)
                 {
+                    gameObject.GetComponent<AudioSource>().Play();
                     rumbleLeft.gameObject.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.6f, 0.2f);
                 }
                 if (rightHand)
                 {
+                    gameObject.GetComponent<AudioSource>().Play();
                     rumbleRight.gameObject.GetComponent<HapticImpulsePlayer>().SendHapticImpulse(0.6f, 0.2f);
                 }
             }

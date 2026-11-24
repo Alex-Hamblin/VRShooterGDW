@@ -666,6 +666,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 100
   dead: 0
+  hit: {fileID: 6040900839517373426}
   agent: {fileID: 0}
   Bullet: {fileID: 1061740173032010482, guid: b97113dded4cd544eb83a8109169759c, type: 3}
   Shootpoint: {fileID: 903698363545568165}
@@ -1057,5 +1058,10 @@ PrefabInstance:
 --- !u!4 &762824744840634710 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8217120840285148972, guid: f20077269beae02408d256338bd7fc37, type: 3}
+  m_PrefabInstance: {fileID: 8691677687602574970}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &6040900839517373426 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3119478868637365640, guid: f20077269beae02408d256338bd7fc37, type: 3}
   m_PrefabInstance: {fileID: 8691677687602574970}
   m_PrefabAsset: {fileID: 0}
