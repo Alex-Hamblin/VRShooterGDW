@@ -45,7 +45,7 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: {x: 0.9094708, y: 0.959918, z: 1, w: -0.29679087}
   midtones:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: {x: 0.9899218, y: 1, z: 0.99164146, w: 0.13440117}
   highlights:
     m_OverrideState: 1
@@ -145,10 +145,10 @@ MonoBehaviour:
   active: 1
   lift:
     m_OverrideState: 1
-    m_Value: {x: 0.9873933, y: 1, z: 0.9999994, w: -0.014255169}
+    m_Value: {x: 0.98841685, y: 0.99231863, z: 1, w: -0.014255169}
   gamma:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: -0.042765506}
+    m_Value: {x: 1, y: 1, z: 1, w: -0.3144124}
   gain:
     m_OverrideState: 0
     m_Value: {x: 1, y: 1, z: 1, w: -0.5060586}
