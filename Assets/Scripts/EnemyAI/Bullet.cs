@@ -14,7 +14,7 @@ public class Bullet : MonoBehaviour
         gameObject.transform.parent = null;
         player = GameObject.FindWithTag("Player");
         rb = GetComponent<Rigidbody>();
-        rb.velocity = (player.transform.position -gameObject.transform.position) * speed;
+        rb.linearVelocity = (player.transform.position -gameObject.transform.position) * speed;
     }
 
    
@@ -33,7 +33,7 @@ public class Bullet : MonoBehaviour
         if (other.gameObject.tag == "Sword" && gameObject.tag != "PlayerBullet")
         {
             gameObject.tag = "PlayerBullet";
-            rb.velocity = rb.velocity * -1;
+            rb.linearVelocity = rb.linearVelocity * -1;
             
         }
         if (other.tag == "Environment")

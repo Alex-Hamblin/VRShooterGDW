@@ -5107,7 +5107,7 @@ MonoBehaviour:
   m_IsGlobal: 1
   priority: 0
   blendDistance: 0
-  weight: 1
+  weight: 0
   sharedProfile: {fileID: 11400000, guid: fce2ddf299bd81640b3c05a3f60b33b1, type: 2}
 --- !u!4 &1004865227
 Transform:
@@ -7174,6 +7174,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 74fa58b9da98d71439144695f346a457, type: 3}
   m_PrefabInstance: {fileID: 1448530877}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1453378923
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -20.685238
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.29
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -77.29348
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 5d344f13198819b47ac9222108eb46e0, type: 2}
+    - target: {fileID: 919132149155446097, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_Name
+      value: Railgun_LP
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
 --- !u!1001 &1481928315
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9679,3 +9740,4 @@ SceneRoots:
   - {fileID: 4429229702957132677}
   - {fileID: 673015762}
   - {fileID: 1747291150179229452}
+  - {fileID: 1453378923}
