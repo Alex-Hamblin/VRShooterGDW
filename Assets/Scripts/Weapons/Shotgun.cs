@@ -134,6 +134,10 @@ public class Shotgun : MonoBehaviour
                 {
                     hit.transform.gameObject.GetComponent<BossEnemy>().ShotgunHit();
                 }
+                if (hit.transform.gameObject.tag == "Button")
+                {
+                    hit.transform.gameObject.GetComponent<GateButton>().DeagleHit();
+                }
             }
             
         }

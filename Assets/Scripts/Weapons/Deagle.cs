@@ -167,6 +167,10 @@ public class Deagle : MonoBehaviour
                 {
                     hit.transform.gameObject.GetComponent<BossEnemy>().DeagleHit();
                 }
+                if (hit.transform.gameObject.tag == "Button")
+                {
+                    hit.transform.gameObject.GetComponent<GateButton>().DeagleHit();
+                }
 
 
 

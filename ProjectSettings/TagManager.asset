@@ -17,6 +17,7 @@ TagManager:
   - Environment
   - Manager
   - Boss
+  - Button
   layers:
   - Default
   - TransparentFX

@@ -8600,7 +8600,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.134
+      value: 0.1336
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8633,6 +8633,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: f8579228d9f81a648ae260f543e341c4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
