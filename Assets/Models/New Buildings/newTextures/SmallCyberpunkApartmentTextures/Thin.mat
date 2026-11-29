@@ -166,7 +166,7 @@ Material:
     - _EmissionColor: {r: 22.627417, g: 22.627417, b: 22.627417, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
-    - _emissive_1: {r: 22.627417, g: 22.627417, b: 22.627417, a: 1}
+    - _emissive_1: {r: 11.984315, g: 11.984315, b: 11.984315, a: 1}
     - _offset: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
