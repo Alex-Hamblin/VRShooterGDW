@@ -160,13 +160,14 @@ Material:
     - _amplitude: 0.005
     - _metallic_1: 1
     - _normal_strength: 1
+    - _roughness_1: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 1.1353015, g: 1.1353015, b: 1.1353015, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
-    - _emissive_1: {r: 2, g: 2, b: 2, a: 1}
+    - _emissive_1: {r: 9.734287, g: 9.734287, b: 9.734287, a: 1}
     - _offset: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
