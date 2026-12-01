@@ -4,6 +4,9 @@ public class GateButton : MonoBehaviour
 {
     [SerializeField] public float health;
     [SerializeField] GameObject gate;
+    [SerializeField] GameObject Coil;
+    [SerializeField] ParticleSystem shock;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -12,6 +15,7 @@ public class GateButton : MonoBehaviour
     public void DeagleHit()
     {
         health -= 10;
+        shock.Play();
         if (health <= 0 )
         {
             Die();
@@ -19,6 +23,9 @@ public class GateButton : MonoBehaviour
     }
     void Die()
     {
+        Coil.GetComponent<MeshRenderer>().material.SetColor("_Color", Color.black);
+        gameObject.GetComponent<MeshRenderer>().material.SetColor("_Color", Color.black);
+        
         gate.SetActive(false);
     }
 }

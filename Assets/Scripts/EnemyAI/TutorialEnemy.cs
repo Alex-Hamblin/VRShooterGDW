@@ -18,7 +18,7 @@ public class TutorialEnemy : MonoBehaviour
     void Start()
     {
         opacity = 1f;
-        health = 500;
+        health = 1;
         dissapearSpeed = 0.05f;
     }
 
@@ -37,7 +37,7 @@ public class TutorialEnemy : MonoBehaviour
     }
     public void DeagleHit()
     {
-        //health -= 50;
+        health -= 50;
         hit.Play();
 
         gameObject.GetComponent<VisualEffect>().Play();
